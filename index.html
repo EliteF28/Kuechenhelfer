@@ -1100,7 +1100,7 @@ $("#zUse").addEventListener("click",e=>{const r=zCalc();P.gp=Math.min(220,Math.m
 document.querySelectorAll("details.sec").forEach(d=>{d.open=false;d.addEventListener("toggle",()=>{SEC[d.dataset.sec]=d.open?1:0;try{localStorage.setItem("kraftkueche-sec",JSON.stringify(SEC))}catch(e){}})});
 const openSec=h=>{const d=document.querySelector(h+" details.sec");if(d)d.open=true};
 document.querySelectorAll('nav a[href^="#"],.ctas a[href^="#"]').forEach(a=>a.addEventListener("click",()=>openSec(a.getAttribute("href"))));
-if(location.hash)openSec(location.hash);addEventListener("hashchange",()=>openSec(location.hash));}
+if(location.hash){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}scrollTo(0,0)}addEventListener("hashchange",()=>openSec(location.hash));}
 /* Schnellsuche oben */
 {
 const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
