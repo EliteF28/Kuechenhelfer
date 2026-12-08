@@ -613,6 +613,22 @@ nav .wrap::-webkit-scrollbar{display:none}
 nav b,nav a{flex:none;white-space:nowrap}
 nav b{margin-right:auto;padding-right:12px}
 @media(max-width:600px){nav{padding:6px 8px 6px 14px}nav{margin-inline:8px}nav a{padding:8px 5px;font-size:14px}nav b{font-size:16px;padding-right:4px}nav a[href="#tipps"]{display:none}.bar{border-radius:24px}.hero>.wrap,#kuehlschrank>.wrap,#planer>.wrap{border-radius:26px}}
+/* Kompakter Kopfbereich und kleinere Kennzahl-Felder */
+.hero{padding-top:12px;padding-bottom:4px}
+.hero>.wrap{padding:clamp(20px,3vw,36px) clamp(20px,4vw,44px);grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,3vw,32px)}
+.hero h1{font-size:clamp(30px,4.2vw,48px)}
+.hero p{font-size:16px;margin:10px 0 14px;max-width:40em}
+.facts{gap:8px;margin-bottom:16px}
+.facts div{padding:6px 12px;border-radius:12px;font-size:12.5px;display:flex;align-items:baseline;gap:6px}
+.facts strong{display:inline;font-size:17px}
+.cta{padding:10px 18px;font-size:15px}
+.bowl{max-width:220px}
+.cap{font-size:13px}
+.wsum{grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:6px;margin-bottom:10px}
+.wsum div{padding:8px 12px;border-radius:14px;font-size:12px}
+.wsum strong{font-size:18px}
+@media(max-width:760px){.hero>.wrap{grid-template-columns:minmax(0,1fr)}.bowl{max-width:170px}}
+@media(max-width:600px){.hero>.wrap>div:last-child{display:none}.hero p{font-size:15px}.ctas .cta{padding:9px 14px;font-size:14px}}
 </style>
 <script>
 {
