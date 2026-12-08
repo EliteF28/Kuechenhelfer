@@ -49,9 +49,10 @@ nav a:hover{text-decoration:underline}
 .cap{font-size:14px;color:#ffe3da;text-align:center;margin-top:6px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.bowl{max-width:340px}}
 </style>
-<nav><div class="wrap"><b class="brand"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#f07b60"/><g fill="none" stroke="#fff0bd" stroke-width="3.6" stroke-linecap="round"><path d="M22 11q-4 4.5 0 9t0 7"/><path d="M32 7q-4 5 0 10t0 8"/><path d="M42 11q-4 4.5 0 9t0 7"/></g><path d="M10 33h44a22 21 0 0 1-44 0z" fill="#fff"/><rect x="7" y="30" width="50" height="6" rx="3" fill="#fff"/><path d="M16 38h32a16 13 0 0 1-32 0z" fill="#ffdccf"/><rect x="24" y="53" width="16" height="4" rx="2" fill="#fff"/><path d="M40 30c2-6 9-8 13-6-1 5-7 8-13 6z" fill="#9fdcb8"/><path d="M41 29.5c4-2 7-3.5 11-5" stroke="#3f9e72" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Küchenhelfer</b><a href="#kuehlschrank">Kühlschrank</a><a href="#rezepte">Rezepte</a><a href="#woche">Woche</a><a href="#planer">Tag</a><a href="#tipps">Tipps</a><div class="diet" role="radiogroup" aria-label="Ernährung">
+<nav><div class="wrap"><b class="brand"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#f07b60"/><g fill="none" stroke="#fff0bd" stroke-width="3.6" stroke-linecap="round"><path d="M22 11q-4 4.5 0 9t0 7"/><path d="M32 7q-4 5 0 10t0 8"/><path d="M42 11q-4 4.5 0 9t0 7"/></g><path d="M10 33h44a22 21 0 0 1-44 0z" fill="#fff"/><rect x="7" y="30" width="50" height="6" rx="3" fill="#fff"/><path d="M16 38h32a16 13 0 0 1-32 0z" fill="#ffdccf"/><rect x="24" y="53" width="16" height="4" rx="2" fill="#fff"/><path d="M40 30c2-6 9-8 13-6-1 5-7 8-13 6z" fill="#9fdcb8"/><path d="M41 29.5c4-2 7-3.5 11-5" stroke="#3f9e72" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Küchenhelfer</b><a href="#kuehlschrank">Kühlschrank</a><a href="#rezepte">Rezepte</a><a href="#woche">Woche</a><a href="#planer">Tag</a><a href="#tipps">Tipps</a><button class="favnav" id="favnav" aria-expanded="false" aria-controls="favpanel" title="Meine Favoriten"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="fvn" id="fvn">0</span><span class="t">Favoriten</span></button><div class="diet" role="radiogroup" aria-label="Ernährung">
       <button role="radio" data-diet="all" title="Fleisch &amp; Fisch, alles anzeigen" aria-label="Fleisch und Fisch"><span class="di di-meat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2.4" fill="#e9dccb"/><circle cx="3.8" cy="16.2" r="1.9" fill="#e9dccb"/><path d="M6.2 16.6l3.2-3.2" stroke="#e9dccb" stroke-width="2.6" stroke-linecap="round"/><path d="M14.5 3.5c3.3 0 6 2.7 6 6 0 3.6-3.4 6.5-7.5 6.5-1.3 0-2.5-.3-3.5-.9-.6-1-.9-2.2-.9-3.5 0-4.4 2.4-8.1 5.9-8.1z" fill="#c0563a"/><path d="M13 6.5c-1.6.6-2.6 2.2-2.8 4" stroke="#e8896a" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></span><span class="t">Fleisch</span></button><button role="radio" data-diet="veg" title="Nur vegetarisch" aria-label="Vegetarisch"><span class="di di-veg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5C4.5 10.5 10.5 4 20 4c0 9.5-6.5 15.5-15.5 15.5z" fill="#4fae62"/><path d="M4.5 19.5C9 15 12 12 16.5 7.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span><span class="t">Vegetarisch</span></button><button role="radio" data-diet="vegan" title="Nur vegan" aria-label="Vegan"><span class="di di-vegan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8.5" stroke="#2f7a3d" stroke-width="2.2" stroke-linecap="round"/><path d="M12 13C12 8.2 8.3 5 3 5c0 5 3.7 8 9 8z" fill="#2f8f4a"/><path d="M12 11.5C12 7.2 15.6 4 21 4c0 5-3.7 7.5-9 7.5z" fill="#7bd38a"/></svg></span><span class="t">Vegan</span></button>
     </div></div></nav>
+<div class="favpanel" id="favpanel" hidden><div class="fph"><b>Meine Favoriten</b><button class="fpx" id="fpx" aria-label="Schließen">×</button></div><div id="fplist"></div></div>
 <header class="hero band">
   <div class="wrap">
     <h1>Viel Protein. Richtig satt.</h1>
@@ -678,6 +679,23 @@ nav .diet button[aria-checked=true]{background:var(--ink);color:#fff}
 #tipps h2{font-size:20px}
 #tipps .lead{font-size:13px;margin-bottom:8px}
 }
+/* Favoriten-Feld */
+.favnav{position:relative;display:flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 10px;margin-left:8px;border-radius:999px;border:0;background:var(--soft);color:#c9bfd2;font-weight:700;font-size:13.5px;flex:none;cursor:pointer}
+.favnav svg{fill:currentColor}
+.favnav.has{color:#e8506a}
+.favnav .t{color:var(--ink)}
+.fvn{position:absolute;top:2px;left:22px;min-width:16px;height:16px;border-radius:8px;background:#e8506a;color:#fff;font-size:10.5px;line-height:16px;text-align:center;padding:0 4px;font-weight:800}
+.favnav:not(.has) .fvn{display:none}
+.favpanel{position:fixed;z-index:20;top:78px;right:max(3vw,12px);width:min(380px,calc(100vw - 24px));max-height:min(70vh,560px);overflow-y:auto;background:var(--card);border-radius:22px;padding:12px;box-shadow:0 24px 48px -16px rgb(40 20 50/.35);border:1px solid var(--line)}
+.fph{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px}
+.fph b{font-size:16px}
+.fpx{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);font-size:20px;color:var(--ink);cursor:pointer}
+#fplist{display:grid;gap:6px}
+.fpi{background:var(--soft)}
+.fpe{font-size:13.5px;color:var(--mut);margin:4px 4px 8px}
+.fpall{margin-top:4px;height:42px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:1060px){.favnav .t{display:none}.favnav{padding:0 9px}}
+@media(max-width:600px){.favnav{margin-left:4px;height:32px;padding:0 6px}.favnav svg{width:18px;height:18px}.fvn{left:16px;top:-2px}nav a[href="#kuehlschrank"]{display:none}.favpanel{top:66px}}
 </style>
 <script>
 {
@@ -881,7 +899,7 @@ return id=>{s=7;for(const ch of id)s=(s*31+ch.charCodeAt(0))%2147483646+1;return
 const st={q:"",cat:"Alle",veg:false,sort:"p"};
 const HEART=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>`,STAR=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`;
 let FV={fav:{},st:{},diet:"all"};try{const s=JSON.parse(localStorage.getItem("kraftkueche-fav"));if(s&&s.fav)FV=Object.assign(FV,s)}catch(e){}
-const fvsave=()=>{try{localStorage.setItem("kraftkueche-fav",JSON.stringify(FV))}catch(e){}syncPush("fav")};
+const fvsave=()=>{try{localStorage.setItem("kraftkueche-fav",JSON.stringify(FV))}catch(e){}syncPush("fav");if(window.__favNav)window.__favNav()};
 const D_IC={meat:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2.4" fill="#e9dccb"/><circle cx="3.8" cy="16.2" r="1.9" fill="#e9dccb"/><path d="M6.2 16.6l3.2-3.2" stroke="#e9dccb" stroke-width="2.6" stroke-linecap="round"/><path d="M14.5 3.5c3.3 0 6 2.7 6 6 0 3.6-3.4 6.5-7.5 6.5-1.3 0-2.5-.3-3.5-.9-.6-1-.9-2.2-.9-3.5 0-4.4 2.4-8.1 5.9-8.1z" fill="#c0563a"/><path d="M13 6.5c-1.6.6-2.6 2.2-2.8 4" stroke="#e8896a" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`,fish:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4.5 8-6 12-3.5L20 5v14l-5-3.5C11 18 6 16.5 3 12z" fill="#4a8fd8"/><circle cx="7.5" cy="11" r="1.2" fill="#fff"/><path d="M10.5 9.5c1 1.5 1 3.5 0 5" stroke="#9cc6f2" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`,veg:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5C4.5 10.5 10.5 4 20 4c0 9.5-6.5 15.5-15.5 15.5z" fill="#4fae62"/><path d="M4.5 19.5C9 15 12 12 16.5 7.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,vegan:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8.5" stroke="#2f7a3d" stroke-width="2.2" stroke-linecap="round"/><path d="M12 13C12 8.2 8.3 5 3 5c0 5 3.7 8 9 8z" fill="#2f8f4a"/><path d="M12 11.5C12 7.2 15.6 4 21 4c0 5-3.7 7.5-9 7.5z" fill="#7bd38a"/></svg>`},D_LB={meat:"Fleisch",fish:"Fisch",veg:"Vegetarisch",vegan:"Vegan"};
 const FISHK=["lachs","garnelen","thunfisch","seelachs","fisch"];
 const dKind=r=>r.vegan?"vegan":r.veg?"veg":(r.ing.some(i=>/hähnchen|pute|hackfleisch|rinderhack|rinderhüft|rindfleisch|steak/i.test(i[2]))?"meat":"fish");
@@ -1246,11 +1264,29 @@ box.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){open
 
 /* Ernährungs-Auswahl oben: wirkt auf alle Bereiche */
 const DIET_ADD={veg:["Eier","Magerquark","Skyr","Hüttenkäse","Feta","Rote Linsen","Kichererbsen","Tofu","Edamame"],vegan:["Tofu","Rote Linsen","Kichererbsen","Edamame","Sojadrink","Sojajoghurt","Erdnussmus","Haferflocken"]};
-function applyDiet(add){if(add&&DIET_ADD[FV.diet]){W.liked=[...new Set(W.liked.concat(DIET_ADD[FV.diet]))];wsave()}document.querySelectorAll("[data-diet]").forEach(b=>b.setAttribute("aria-checked",b.dataset.diet===FV.diet));
+function applyDiet(add){if(window.__favNav)window.__favNav();if(add&&DIET_ADD[FV.diet]){W.liked=[...new Set(W.liked.concat(DIET_ADD[FV.diet]))];wsave()}document.querySelectorAll("[data-diet]").forEach(b=>b.setAttribute("aria-checked",b.dataset.diet===FV.diet));
   render();suggest();if(W.plan)regen();if(window.__showQ)window.__showQ()}
 document.querySelector(".diet").addEventListener("click",e=>{const b=e.target.closest("[data-diet]");if(!b||b.dataset.diet===FV.diet)return;FV.diet=b.dataset.diet;fvsave();applyDiet(true)});
 document.querySelectorAll("[data-diet]").forEach(b=>b.setAttribute("aria-checked",b.dataset.diet===FV.diet));
 if(FV.diet!=="all")applyDiet();
+/* Favoriten-Feld in der Menüleiste */
+{
+const btn=$("#favnav"),panel=$("#favpanel");
+function favList(){const l=R.filter(r=>FV.fav[r.id]);$("#fvn").textContent=l.length;btn.classList.toggle("has",l.length>0);
+  const shown=l.filter(dietOk),hidden=l.length-shown.length;
+  $("#fplist").innerHTML=!l.length?`<p class="fpe">Noch keine Favoriten. Tipp bei einem Rezept auf das Herz, dann landet es hier.</p>`:
+   shown.map(r=>`<button class="qh fpi" data-q="${r.id}">${art(r.id)}<span><b>${dIcon(r)}${esc(r.n)}</b><small>${r.p} g Protein · ${r.kcal} kcal${FV.st[r.id]?` · ${FV.st[r.id]} Sterne`:""}</small></span></button>`).join("")+(hidden?`<p class="fpe">${hidden} weitere ${hidden===1?"passt":"passen"} nicht zur Auswahl oben (${FV.diet==="vegan"?"vegan":"vegetarisch"}).</p>`:"")+(shown.length?`<button class="fpall" id="fpall">Alle Favoriten bei den Rezepten zeigen</button>`:"")}
+window.__favNav=favList;
+const close=()=>{panel.hidden=true;btn.setAttribute("aria-expanded","false")};
+btn.addEventListener("click",e=>{e.stopPropagation();if(panel.hidden){favList();panel.hidden=false;btn.setAttribute("aria-expanded","true")}else close()});
+$("#fpx").addEventListener("click",close);
+document.addEventListener("click",e=>{if(!panel.hidden&&!panel.contains(e.target)&&e.target!==btn)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)close()});
+panel.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){close();openD(b.dataset.q);return}
+  if(e.target.closest("#fpall")){close();st.fav=true;$("#favf").setAttribute("aria-pressed","true");UI.allR=true;render();const d=document.querySelector("#rezepte details.sec");if(d)d.open=true;$("#rezepte").scrollIntoView({behavior:"smooth"})}});
+favList();
+}
+
 zrFill();
 render();plan();
 }
