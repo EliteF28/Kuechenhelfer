@@ -100,7 +100,7 @@ nav a:hover{text-decoration:underline}
 </style>
 <section class="band" id="kuehlschrank">
   <div class="wrap">
-    <details class="sec cz" open data-sec="kuehlschrank"><summary><h2>Was hast du im Kühlschrank?</h2></summary>
+    <details class="sec cz" data-sec="kuehlschrank"><summary><h2>Was hast du im Kühlschrank?</h2></summary>
     <p class="lead">Trag ein, was noch da ist und wie viel. Du bekommst passende Rezepte, siehst was fehlt und für wie viele Portionen deine Mengen reichen.</p>
     <div class="ks">
       <div class="fr">
@@ -152,7 +152,7 @@ nav a:hover{text-decoration:underline}
 </style>
 <section class="band" id="rezepte">
   <div class="wrap">
-    <details class="sec cz" open data-sec="rezepte"><summary><h2>Rezepte</h2></summary>
+    <details class="sec cz" data-sec="rezepte"><summary><h2>Rezepte</h2></summary>
     <p class="lead">Jedes Gericht hat mindestens 30 g Eiweiß. Mahlzeiten liefern 600 bis 900 kcal, Snacks etwa 350 bis 650 kcal. Antippen für Zutaten, Schritte und Umrechnung auf mehr Portionen.</p>
     <div class="bar">
       <input type="search" id="q" placeholder="Suchen, z. B. Hähnchen, Linsen, Quark" aria-label="Rezepte suchen">
@@ -349,7 +349,7 @@ details>summary::-webkit-details-marker{display:none}
 </style>
 <section class="band" id="woche">
   <div class="wrap">
-    <details class="sec cz" open data-sec="woche"><summary><h2>Dein Wochenplan</h2></summary>
+    <details class="sec cz" data-sec="woche"><summary><h2>Dein Wochenplan</h2></summary>
     <p class="lead">Wähle aus, was du gerne isst. Der Plan nimmt nur Rezepte mit diesen Zutaten und höchstens so vielen Extras, wie du erlaubst. Dazu gibt es die passende Einkaufsliste mit Preisen.</p>
     <div class="wk">
       <div class="wbox">
@@ -409,7 +409,7 @@ details>summary::-webkit-details-marker{display:none}
 </style>
 <section class="band" id="planer">
   <div class="wrap">
-    <details class="sec cz" open data-sec="planer"><summary><h2>Tagesplaner</h2></summary>
+    <details class="sec cz" data-sec="planer"><summary><h2>Tagesplaner</h2></summary>
     <p class="lead">Lege Gerichte über „Zum Plan“ in deinen Tag und sieh sofort, wie nah du deinem Protein- und Kalorienziel kommst.</p>
     <div class="pl">
       <div class="goals">
@@ -776,7 +776,7 @@ const st={q:"",cat:"Alle",veg:false,sort:"p"};
 const HEART=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>`,STAR=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`;
 let FV={fav:{},st:{}};try{const s=JSON.parse(localStorage.getItem("kraftkueche-fav"));if(s&&s.fav)FV=s}catch(e){}
 const fvsave=()=>{try{localStorage.setItem("kraftkueche-fav",JSON.stringify(FV))}catch(e){}syncPush("fav")};
-const UI={lk:new Set(),days:new Set([0]),sg:new Set(["vorrat"]),allR:false};
+const UI={lk:new Set(),days:new Set(),sg:new Set(["vorrat","Fleisch, Fisch & Tofu","Milchprodukte","Getreide & Beilagen","Hülsenfrüchte","Gemüse & Obst","Vorrat","Sonstiges"]),allR:false};
 document.addEventListener("toggle",e=>{const t=e.target;if(!(t instanceof HTMLDetailsElement))return;const ds=t.dataset;
   if(ds.ug)t.open?UI.lk.add(ds.ug):UI.lk.delete(ds.ug);
   if(ds.ud)t.open?UI.days.add(+ds.ud):UI.days.delete(+ds.ud);
@@ -1097,7 +1097,7 @@ $("#zZ").addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b
 $("#zUse").addEventListener("click",e=>{const r=zCalc();P.gp=Math.min(220,Math.max(60,r.pro));P.gk=Math.min(4000,Math.max(1600,r.kcal));save();plan();e.currentTarget.textContent="Übernommen";setTimeout(()=>{$("#zUse").textContent="Als Ziel übernehmen"},1500)});
 /* Bereiche auf- und zuklappen, Zustand merken */
 {let SEC={};try{SEC=JSON.parse(localStorage.getItem("kraftkueche-sec"))||{}}catch(e){}
-document.querySelectorAll("details.sec").forEach(d=>{if(SEC[d.dataset.sec]===0)d.open=false;d.addEventListener("toggle",()=>{SEC[d.dataset.sec]=d.open?1:0;try{localStorage.setItem("kraftkueche-sec",JSON.stringify(SEC))}catch(e){}})});
+document.querySelectorAll("details.sec").forEach(d=>{d.open=false;d.addEventListener("toggle",()=>{SEC[d.dataset.sec]=d.open?1:0;try{localStorage.setItem("kraftkueche-sec",JSON.stringify(SEC))}catch(e){}})});
 const openSec=h=>{const d=document.querySelector(h+" details.sec");if(d)d.open=true};
 document.querySelectorAll('nav a[href^="#"],.ctas a[href^="#"]').forEach(a=>a.addEventListener("click",()=>openSec(a.getAttribute("href"))));
 if(location.hash)openSec(location.hash);addEventListener("hashchange",()=>openSec(location.hash));}
