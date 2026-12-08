@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Küchenhelfer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%23f07b60%22/%3E%3Cg fill=%22none%22 stroke=%22%23fff0bd%22 stroke-width=%223.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M22 11q-4 4.5 0 9t0 7%22/%3E%3Cpath d=%22M32 7q-4 5 0 10t0 8%22/%3E%3Cpath d=%22M42 11q-4 4.5 0 9t0 7%22/%3E%3C/g%3E%3Cpath d=%22M10 33h44a22 21 0 0 1-44 0z%22 fill=%22%23fff%22/%3E%3Crect x=%227%22 y=%2230%22 width=%2250%22 height=%226%22 rx=%223%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16 38h32a16 13 0 0 1-32 0z%22 fill=%22%23ffdccf%22/%3E%3Crect x=%2224%22 y=%2253%22 width=%2216%22 height=%224%22 rx=%222%22 fill=%22%23fff%22/%3E%3Cpath d=%22M40 30c2-6 9-8 13-6-1 5-7 8-13 6z%22 fill=%22%239fdcb8%22/%3E%3Cpath d=%22M41 29.5c4-2 7-3.5 11-5%22 stroke=%22%233f9e72%22 stroke-width=%221.4%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
-<meta name="claude:search" content="Eine Rezept-Webseite mit eiweißreichen, sättigenden Gerichten für Frühstück, Hauptmahlzeit und Snack. Man trägt ein, was noch im Kühlschrank ist und wie viel, und bekommt passende Rezepte mit Nährwerten und möglicher Portionenzahl. Man wählt Lieblingszutaten und bekommt einen Wochenplan mit Einkaufsliste und geschätzten Preisen. Man sucht und filtert Rezepte, öffnet sie mit Zutaten, Schritten und Nährwerten, rechnet sie auf mehrere Portionen um und stellt einen Tagesplan mit Protein- und Kalorienziel zusammen. Pastellfarben in Pfirsich, Lavendel und Mint mit abgerundeten Flächen, gezeichnete Bowl als Titelbild. Ähnlich einem Kochbuch oder Fitness-Rezeptblog.">
+<meta name="claude:search" content="Eine Rezept-Webseite mit eiweißreichen, sättigenden Gerichten für Frühstück, Hauptmahlzeit und Snack. Man trägt ein, was noch im Kühlschrank ist und wie viel, und bekommt passende Rezepte mit Nährwerten und möglicher Portionenzahl. Man wählt Lieblingszutaten und bekommt einen Wochenplan mit Einkaufsliste und geschätzten Preisen. Man sucht und filtert Rezepte, öffnet sie mit Zutaten, Schritten und Nährwerten, rechnet sie auf mehrere Portionen um und stellt einen Tagesplan mit Protein- und Kalorienziel zusammen. Pastellfarben in Pfirsich, Lavendel und Mint mit abgerundeten Flächen, Schnellsuche im Kopfbereich. Ähnlich einem Kochbuch oder Fitness-Rezeptblog.">
 <style>
 /* VOICE everyday, kräftig und appetitlich
    IDEA ein Kochbuch-Rezeptkatalog mit Nährwert-Etikett wie auf einer Verpackung
@@ -52,41 +52,10 @@ nav a:hover{text-decoration:underline}
 <nav><div class="wrap"><b class="brand"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#f07b60"/><g fill="none" stroke="#fff0bd" stroke-width="3.6" stroke-linecap="round"><path d="M22 11q-4 4.5 0 9t0 7"/><path d="M32 7q-4 5 0 10t0 8"/><path d="M42 11q-4 4.5 0 9t0 7"/></g><path d="M10 33h44a22 21 0 0 1-44 0z" fill="#fff"/><rect x="7" y="30" width="50" height="6" rx="3" fill="#fff"/><path d="M16 38h32a16 13 0 0 1-32 0z" fill="#ffdccf"/><rect x="24" y="53" width="16" height="4" rx="2" fill="#fff"/><path d="M40 30c2-6 9-8 13-6-1 5-7 8-13 6z" fill="#9fdcb8"/><path d="M41 29.5c4-2 7-3.5 11-5" stroke="#3f9e72" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Küchenhelfer</b><a href="#kuehlschrank">Kühlschrank</a><a href="#rezepte">Rezepte</a><a href="#woche">Woche</a><a href="#planer">Tag</a><a href="#tipps">Tipps</a></div></nav>
 <header class="hero band">
   <div class="wrap">
-    <div>
-      <h1>Viel Protein. Richtig satt.</h1>
-      <p>Gesunde Gerichte mit ordentlich Eiweiß und genug Kalorien, damit du nach dem Essen nicht nach einer Stunde wieder Hunger hast. Ideal nach dem Training, für den Muskelaufbau oder lange Arbeitstage.</p>
-      <div class="facts" id="facts"></div>
-      <div class="ctas"><a class="cta" href="#kuehlschrank">Kühlschrank-Check</a><a class="cta ghost" href="#rezepte">Alle Rezepte</a></div>
-    </div>
-    <div>
-      <div class="bowl" aria-label="Gezeichnete Hähnchen-Bowl von oben">
-        <svg viewBox="0 0 400 400" role="img">
-          <defs>
-            <radialGradient id="bw" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ddd6"/></radialGradient>
-            <g id="bean"><ellipse rx="9" ry="6" fill="#7dbb4a"/><ellipse rx="5" ry="2.4" cx="-2" cy="-2" fill="#a6d672"/></g>
-            <g id="rice"><ellipse rx="5" ry="2.2" fill="#fffdf8" stroke="#e6ddd0" stroke-width=".8"/></g>
-          </defs>
-          <circle cx="200" cy="200" r="190" fill="none" stroke="#fff" stroke-width="16" opacity=".75"/>
-          <circle id="ring" cx="200" cy="200" r="190" fill="none" stroke="var(--red)" stroke-width="16" stroke-linecap="round" transform="rotate(-90 200 200)" stroke-dasharray="0 1200"/>
-          <ellipse cx="208" cy="214" rx="160" ry="160" fill="#c98a74" opacity=".3"/>
-          <circle cx="200" cy="200" r="160" fill="url(#bw)"/>
-          <circle cx="200" cy="200" r="140" fill="#f3ece4"/>
-          <path d="M200 200 L200 62 A138 138 0 0 1 330 154 Z" fill="#fbf6ee"/>
-          <g id="riceG"></g>
-          <path d="M200 200 L330 154 A138 138 0 0 1 270 318 Z" fill="#e6b27a"/>
-          <g fill="#c98a4c"><rect x="238" y="190" width="60" height="22" rx="6" transform="rotate(-18 268 201)"/><rect x="232" y="230" width="62" height="22" rx="6" transform="rotate(-8 263 241)"/><rect x="226" y="268" width="50" height="20" rx="6" transform="rotate(12 251 278)"/></g>
-          <g stroke="#8a5523" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M248 196 l40 -12"/><path d="M240 238 l44 -6"/><path d="M234 272 l34 8"/></g>
-          <path d="M200 200 L270 318 A138 138 0 0 1 98 293 Z" fill="#dff0cf"/>
-          <g id="beanG"></g>
-          <path d="M200 200 L98 293 A138 138 0 0 1 64 170 Z" fill="#f08a2b"/>
-          <g stroke="#ffb066" stroke-width="5" stroke-linecap="round"><path d="M88 250 l40 -24"/><path d="M80 222 l46 -12"/><path d="M84 196 l44 2"/></g>
-          <path d="M200 200 L64 170 A138 138 0 0 1 200 62 Z" fill="#7b2f7a"/>
-          <g stroke="#b45bb1" stroke-width="4" stroke-linecap="round"><path d="M110 120 q30 10 50 -20"/><path d="M100 150 q40 4 70 -30"/><path d="M140 90 q20 20 40 0"/></g>
-          <circle cx="200" cy="200" r="34" fill="#c98a3a"/><circle cx="200" cy="200" r="26" fill="#e2a650"/>
-          <g fill="#fff" opacity=".9"><circle cx="192" cy="194" r="2"/><circle cx="206" cy="190" r="2"/><circle cx="200" cy="208" r="2"/><circle cx="210" cy="204" r="2"/></g>
-        </svg>
-      </div>
-      <div class="cap">Hähnchen-Bowl mit Erdnusssoße: <span class="nw">64 g Protein</span>, <span class="nw">775 kcal</span></div>
+    <h1>Viel Protein. Richtig satt.</h1>
+    <div class="qs">
+      <input type="search" id="qs" autocomplete="off" placeholder="Was hast du da oder worauf hast du Lust? z. B. Hähnchen, Quark, Frühstück" aria-label="Rezepte schnell suchen" aria-controls="qsr">
+      <div id="qsr" class="qsr" aria-live="polite"></div>
     </div>
   </div>
 </header>
@@ -631,7 +600,7 @@ nav b{margin-right:auto;padding-right:12px}
 .wsum div{padding:8px 12px;border-radius:14px;font-size:12px}
 .wsum strong{font-size:18px}
 @media(max-width:760px){.hero>.wrap{grid-template-columns:minmax(0,1fr)}.bowl{max-width:170px}}
-@media(max-width:600px){.hero>.wrap>div:last-child{display:none}.hero p{font-size:15px}.ctas .cta{padding:9px 14px;font-size:14px}}
+@media(max-width:600px){.hero p{font-size:15px}.ctas .cta{padding:9px 14px;font-size:14px}}
 /* Bereiche näher zusammen, kleinere Überschriften */
 #kuehlschrank,#rezepte,#woche,#planer{padding-top:6px;padding-bottom:6px}
 #kuehlschrank>.wrap,#rezepte>.wrap,#woche>.wrap,#planer>.wrap{padding:clamp(14px,2vw,22px) clamp(18px,3vw,32px);border-radius:26px}
@@ -659,6 +628,20 @@ footer p{font-size:12px;opacity:1;max-width:52ch;margin:0 auto}
 #wplan+*{margin-top:0}
 .wday>summary span.kc.ok{color:var(--grn);font-weight:700}
 .pf{color:var(--ink);font-weight:700}
+/* Kopfbereich: Überschrift und Schnellsuche */
+.hero>.wrap{display:block!important;padding:clamp(20px,3vw,32px) clamp(20px,4vw,40px)!important}
+.hero h1{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
+.qs input{width:100%;height:54px;border-radius:999px;border:2px solid #fff;background:rgb(255 255 255/.85);color:var(--ink);padding:0 22px;font-size:16px;box-shadow:0 8px 24px -14px rgb(120 60 40/.45)}
+.qs input:focus{outline:0;border-color:var(--red);background:#fff}
+.qsr{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:10px}
+.qsr:empty{display:none}
+.qh{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;background:rgb(255 255 255/.85);border:0;border-radius:16px;padding:6px 12px 6px 6px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.qh:hover,.qh:focus-visible{background:#fff}
+.qh svg{width:52px;height:52px;display:block}
+.qh b{display:block;font-size:14.5px;line-height:1.25}
+.qh small{display:block;font-size:12.5px;color:var(--mut)}
+.qmore,.qnone{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.qmore button{background:none;border:0;color:var(--ink);font-weight:700;text-decoration:underline;padding:8px 0;font-size:14px;cursor:pointer}
 </style>
 <script>
 {
@@ -708,16 +691,7 @@ const $=s=>document.querySelector(s);
 const fmt=v=>{const r=Math.round(v*100)/100;return (r%1?r.toFixed(r*4%1?2:2).replace(/0$/,"").replace(".",","):String(r))};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const avg=k=>Math.round(R.reduce((a,r)=>a+r[k],0)/R.length);
-$("#facts").innerHTML=`<div><strong>${R.length}</strong>Rezepte</div><div><strong>Ø ${avg("p")} g</strong>Protein pro Portion</div><div><strong>Ø ${avg("kcal")}</strong>kcal pro Portion</div>`;
 
-/* Bowl detail: Reis und Bohnen streuen, Proteinring */
-let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-let rg="";for(let i=0;i<70;i++){const a=-Math.PI/2+rnd()*1.2,d=30+rnd()*100;rg+=`<use href="#rice" transform="translate(${200+Math.cos(a)*d} ${200+Math.sin(a)*d}) rotate(${rnd()*180})"/>`}
-$("#riceG").innerHTML=rg;
-let bg="";for(let i=0;i<22;i++){const a=1.04+rnd()*1.1,d=50+rnd()*80;bg+=`<use href="#bean" transform="translate(${200+Math.cos(a)*d} ${200+Math.sin(a)*d}) rotate(${rnd()*180})"/>`}
-$("#beanG").innerHTML=bg;
-const C=2*Math.PI*190,ring=$("#ring");
-requestAnimationFrame(()=>{ring.style.transition="stroke-dasharray 1.2s ease-out";ring.setAttribute("stroke-dasharray",`${C*64/80} ${C}`)});
 
 const plate=col=>{const n=col.length;let s="",a0=-Math.PI/2;col.forEach((c,i)=>{const a1=a0+2*Math.PI/n,x0=60+42*Math.cos(a0),y0=60+42*Math.sin(a0),x1=60+42*Math.cos(a1),y1=60+42*Math.sin(a1);s+=`<path d="M60 60L${x0.toFixed(1)} ${y0.toFixed(1)}A42 42 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${c}"/>`;a0=a1});return `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="63" cy="64" rx="56" ry="56" fill="#000" opacity=".12"/><circle cx="60" cy="60" r="56" fill="#fff" stroke="#e6ddd6"/>${s}<circle cx="60" cy="60" r="42" fill="none" stroke="#fff" stroke-width="2"/></svg>`};
 
@@ -1127,6 +1101,23 @@ document.querySelectorAll("details.sec").forEach(d=>{if(SEC[d.dataset.sec]===0)d
 const openSec=h=>{const d=document.querySelector(h+" details.sec");if(d)d.open=true};
 document.querySelectorAll('nav a[href^="#"],.ctas a[href^="#"]').forEach(a=>a.addEventListener("click",()=>openSec(a.getAttribute("href"))));
 if(location.hash)openSec(location.hash);addEventListener("hashchange",()=>openSec(location.hash));}
+/* Schnellsuche oben */
+{
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const hay=R.map(r=>({r,name:norm(r.n),all:norm([r.n,r.c,r.veg?"vegetarisch":"",r.vegan?"vegan":"",...r.ing.map(i=>i[2])].join(" ")),keys:new Set(r.ing.map(i=>canon(i[2])).filter(Boolean))}));
+function qsearch(q){const raw=q.toLowerCase().split(/\s+/).filter(w=>w.length>1),words=raw.map(norm);if(!words.length)return[];
+  return hay.map(h=>{let sc=0;for(const [i,w] of words.entries()){const k=canon(raw[i])||canon(w);let hit=0;if(h.name.includes(w))hit=3;else if(h.all.includes(w))hit=2;else if(k&&h.keys.has(k))hit=2;if(!hit)return null;sc+=hit}return [sc+(FV.fav[h.r.id]?1:0),h.r]}).filter(Boolean).sort((a,b)=>b[0]-a[0]||b[1].p-a[1].p).map(x=>x[1])}
+const box=$("#qsr");let last=[];
+function showQ(){const q=$("#qs").value;last=qsearch(q);
+  if(!q.trim()){box.innerHTML="";return}
+  if(!last.length){box.innerHTML=`<div class="qnone">Nichts gefunden. Versuch eine Zutat wie Eier, Reis oder Linsen.</div>`;return}
+  box.innerHTML=last.slice(0,6).map(r=>`<button class="qh" data-q="${r.id}">${art(r.id)}<span><b>${esc(r.n)}</b><small>${r.p} g Protein · ${r.kcal} kcal · ${r.min} Min.</small></span></button>`).join("")+(last.length>6?`<div class="qmore"><button id="qall">Alle ${last.length} Treffer bei den Rezepten zeigen</button></div>`:"")}
+function toList(){st.q=$("#qs").value;$("#q").value=st.q;UI.allR=true;render();const d=document.querySelector("#rezepte details.sec");if(d)d.open=true;$("#rezepte").scrollIntoView({behavior:"smooth"})}
+$("#qs").addEventListener("input",showQ);
+$("#qs").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(last.length===1)openD(last[0].id);else if(last.length)toList()}});
+box.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){openD(b.dataset.q);return}if(e.target.closest("#qall"))toList()});
+}
+
 zrFill();
 render();plan();
 }
