@@ -391,12 +391,15 @@ details>summary::-webkit-details-marker{display:none}
           <div><label for="wEx">Extra-Zutaten pro Rezept <span id="wExV"></span></label><input type="range" id="wEx" min="0" max="3" step="1"></div>
           <div><label for="wDays">Tage <select id="wDays"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label></div>
           <div><div class="lg" style="margin-top:0">Mahlzeiten</div><div class="wsl" id="wSl"></div></div>
+          <div><div class="lg" style="margin-top:0">Ziel pro Tag</div><div class="wgoal"><label><input type="number" id="wGp" min="60" max="220" step="5" inputmode="numeric"><span>g Protein</span></label><label><input type="number" id="wGk" min="1600" max="4000" step="50" inputmode="numeric"><span>kcal</span></label></div><p class="whint">Der Plan sucht die Gerichte so aus, dass jeder Tag möglichst nah an diesem Ziel liegt.</p></div>
+          <label class="chk"><input type="checkbox" id="wScale">Portionen ans Kalorienziel anpassen (0,75 bis 2 Portionen pro Gericht)</label>
           <label class="chk"><input type="checkbox" id="wPrep">Meal-Prep: Abendessen doppelt kochen, Rest gibt es am nächsten Mittag</label>
           <button class="wmix" id="wMix">Neu mischen</button>
         </div>
       </div>
       <div>
         <div class="wsum" id="wsum"></div>
+        <p class="whint">Tag aufklappen, um eigenes Essen mit Kalorien und Protein einzutragen.</p>
         <div class="wq" id="wTg"><button data-t="1">Alle Tage aufklappen</button><button data-t="0">Alle zuklappen</button></div>
         <div id="wplan"></div>
       </div>
@@ -647,6 +650,15 @@ footer .brand svg{width:20px;height:20px;border-radius:6px}
 footer p{font-size:12px;opacity:1;max-width:52ch;margin:0 auto}
 .legal{justify-content:center;gap:14px}
 .legal a{font-size:12px;font-weight:600;padding:4px 0;color:var(--mut)}
+.wgoal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wgoal label{position:relative;display:block}
+.wgoal input{width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 78px 0 12px;font-weight:700}
+.wgoal input:focus{border-color:var(--red);outline:0}
+.wgoal span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mut);pointer-events:none}
+.whint{font-size:12.5px;color:var(--mut);margin:6px 0 0}
+#wplan+*{margin-top:0}
+.wday>summary span.kc.ok{color:var(--grn);font-weight:700}
+.pf{color:var(--ink);font-weight:700}
 </style>
 <script>
 {
@@ -980,35 +992,46 @@ function gen(){
     if(W.slots.a)row.a=next("Hauptgericht",row.m);
     if(W.slots.s)row.s=next("Snack");
     plan.push(row)}
+  /* an Tagesziel anpassen: je Tag die Gerichte tauschen, die näher ans Ziel bringen */
+  const use={};plan.forEach(r=>Object.values(r).forEach(id=>{if(id)use[id]=(use[id]||0)+1}));
+  const rec=id=>R.find(x=>x.id===id);
+  const score=(row,cu)=>{let p=0,k=0;Object.values(row).forEach(id=>{const r=rec(id);if(r){p+=r.p;k+=r.kcal}});const cp=cu.reduce((a,c)=>a+c.p,0),ck=cu.reduce((a,c)=>a+c.k,0);let F=1;if(W.scale!==0&&k)F=Math.min(2,Math.max(.75,Math.round(((P.gk-ck)/k)*4)/4));const pp=p*F+cp,kk=k*F+ck;return Math.abs(kk-P.gk)/P.gk+1.5*Math.max(0,P.gp-pp)/P.gp+.3*Math.max(0,pp-P.gp*1.4)/P.gp+.25*Math.abs(F-1)};
+  for(let pass=0;pass<2;pass++)plan.forEach((row,d)=>{const cu=(W.custom&&W.custom[d])||[];
+    SL.forEach(([sk,,cat])=>{if(!row[sk])return;if(W.prep&&sk==="m"&&d>0&&row.m===plan[d-1].a)return;
+      let best=row[sk],bs=score(row,cu)+.12*((use[best]||1)-1);
+      for(const c of pools[cat]){if(c.id===row[sk])continue;const t=Object.assign({},row,{[sk]:c.id});const sc=score(t,cu)+.12*(use[c.id]||0);if(sc<bs-1e-9){bs=sc;best=c.id}}
+      if(best!==row[sk]){use[row[sk]]--;use[best]=(use[best]||0)+1;row[sk]=best;if(W.prep&&sk==="a"&&d<plan.length-1&&W.slots.m)plan[d+1].m=best}})});
   W.plan=plan;wsave();
 }
 function fridgeHave(){const h={};if(!W.fr)return h;F.rows.forEach(r=>{const k=canon(r[0]),a=parseFloat(r[1]);if(!k||!(a>0))return;const pw=PW[k]||100,o=h[k]||(h[k]={m:0,p:0});if(r[2]==="Stück"){o.p+=a;o.m+=a*pw}else{o.m+=a;o.p+=a/pw}});return h}
+const fmtF=f=>String(f).replace(".",",");
+function dayFac(d){if(W.scale===0||!W.plan||!W.plan[d])return 1;let k=0;Object.values(W.plan[d]).forEach(id=>{const r=R.find(x=>x.id===id);if(r)k+=r.kcal});if(!k)return 1;const ck=((W.custom&&W.custom[d])||[]).reduce((a,c)=>a+c.k,0);const f=Math.round(((P.gk-ck)/k)*4)/4;return Math.min(2,Math.max(.75,f))}
 function drawW(){
   $("#likes").innerHTML=ING.map(([g,l])=>{const c=l.filter(([n])=>W.liked.includes(n)).length;return `<details class="lgd cz" data-ug="${g}"${UI.lk.has(g)?" open":""}><summary>${g}<span>${c} von ${l.length}</span></summary><div class="lc">${l.map(([n])=>`<button data-l="${esc(n)}" aria-pressed="${W.liked.includes(n)}">${esc(n)}</button>`).join("")}</div></details>`}).join("");
   $("#wEx").value=W.extra;$("#wExV").textContent=W.extra===0?"keine":W.extra===1?"höchstens 1":"höchstens "+W.extra;
-  $("#wDays").value=W.days;$("#wPrep").checked=!!W.prep;$("#wFrSub").checked=!!W.fr;
+  $("#wDays").value=W.days;$("#wScale").checked=W.scale!==0;if(document.activeElement!==$("#wGp"))$("#wGp").value=P.gp;if(document.activeElement!==$("#wGk"))$("#wGk").value=P.gk;$("#wPrep").checked=!!W.prep;$("#wFrSub").checked=!!W.fr;
   $("#wSl").innerHTML=SL.map(([k,n])=>`<button data-sl="${k}" aria-pressed="${!!W.slots[k]}">${n}</button>`).join("");
   if(!W.plan||W.plan.length!==W.days)gen();
   const lk=likedK();let meals=0,cooks=0;const dayT=[];
-  $("#wplan").innerHTML=W.plan.map((row,d)=>{let p=0,k=0;const nm=[];
+  $("#wplan").innerHTML=W.plan.map((row,d)=>{let p=0,k=0;const nm=[];const F_=dayFac(d);
     const cells=SL.filter(([s])=>W.slots[s]).map(([s,lab])=>{const id=row[s],r=R.find(x=>x.id===id);
       if(!r)return `<div class="wm"><div class="wnone" style="grid-column:1/-1">${lab}: kein passendes Rezept. Wähle mehr Zutaten oder erlaube mehr Extras.</div></div>`;
-      nm.push(r.n);const pre=W.prep&&s==="m"&&d>0&&W.plan[d-1].a===id;meals++;if(!pre)cooks++;p+=r.p;k+=r.kcal;
+      nm.push(r.n);const pre=W.prep&&s==="m"&&d>0&&W.plan[d-1].a===id;meals++;if(!pre)cooks++;const rp=Math.round(r.p*F_),rk=Math.round(r.kcal*F_);p+=rp;k+=rk;
       const ex=extrasOf(r,lk);
-      return `<div class="wm">${art(id)}<div><small>${lab}${pre?" · vom Vortag":""}</small><button class="wn" data-o="${id}">${esc(r.n)}</button><em>${r.p} g Protein · ${r.kcal} kcal</em>${ex.length?`<em class="ex">+ ${ex.map(x=>esc(KN(x))).join(", ")}</em>`:""}</div><button class="wsw" data-sw="${d}|${s}" aria-label="Anderes Gericht wählen">↻</button></div>`}).join("");
+      return `<div class="wm">${art(id)}<div><small>${lab}${pre?" · vom Vortag":""}</small><button class="wn" data-o="${id}">${esc(r.n)}</button><em>${F_!==1?`<b class="pf">${fmtF(F_)} Portionen</b> · `:""}${rp} g Protein · ${rk} kcal</em>${ex.length?`<em class="ex">+ ${ex.map(x=>esc(KN(x))).join(", ")}</em>`:""}</div><button class="wsw" data-sw="${d}|${s}" aria-label="Anderes Gericht wählen">↻</button></div>`}).join("");
     const cu=(W.custom&&W.custom[d])||[];cu.forEach(c=>{p+=c.p;k+=c.k;nm.push(c.n)});
     dayT.push([p,k]);
-    return `<details class="wday cz" data-ud="${d}"${UI.days.has(d)?" open":""}><summary><b>${DN[d]}</b><span class="${p>=P.gp?"ok":""}">${p} g Protein</span><span class="kc">${k} kcal</span><span class="wsm">${nm.map(esc).join(" · ")}</span></summary><div class="wms">${cells}</div><div class="cus">${cu.length?`<ul class="cul">${cu.map((c,i)=>`<li><span>${esc(c.n)}</span><em>${c.p} g Protein · ${c.k} kcal</em><button class="wsw" data-rmc="${d}|${i}" aria-label="${esc(c.n)} entfernen">×</button></li>`).join("")}</ul>`:""}<div class="cuf" data-cf="${d}"><input type="text" class="cn" placeholder="Eigener Eintrag, z. B. Döner" aria-label="Was hast du gegessen"><label><input type="number" class="ck" min="0" max="5000" inputmode="numeric" placeholder="0" aria-label="Kalorien"><span>kcal</span></label><label><input type="number" class="cp" min="0" max="500" inputmode="decimal" placeholder="0" aria-label="Protein in Gramm"><span>g</span></label><button class="cadd" data-addc="${d}">Hinzufügen</button></div></div></details>`}).join("");
+    return `<details class="wday cz" data-ud="${d}"${UI.days.has(d)?" open":""}><summary><b>${DN[d]}</b><span class="${p>=P.gp?"ok":""}">${p} / ${P.gp} g Protein</span><span class="kc${Math.abs(k-P.gk)<=P.gk*.1?" ok":""}">${k} / ${P.gk} kcal</span><span class="wsm">${nm.map(esc).join(" · ")}</span></summary><div class="wms">${cells}</div><div class="cus">${cu.length?`<ul class="cul">${cu.map((c,i)=>`<li><span>${esc(c.n)}</span><em>${c.p} g Protein · ${c.k} kcal</em><button class="wsw" data-rmc="${d}|${i}" aria-label="${esc(c.n)} entfernen">×</button></li>`).join("")}</ul>`:""}<div class="cuf" data-cf="${d}"><input type="text" class="cn" placeholder="Eigener Eintrag, z. B. Döner" aria-label="Was hast du gegessen"><label><input type="number" class="ck" min="0" max="5000" inputmode="numeric" placeholder="0" aria-label="Kalorien"><span>kcal</span></label><label><input type="number" class="cp" min="0" max="500" inputmode="decimal" placeholder="0" aria-label="Protein in Gramm"><span>g</span></label><button class="cadd" data-addc="${d}">Hinzufügen</button></div></div></details>`}).join("");
   /* Einkaufsliste */
   const tot={},vor=new Set();
-  W.plan.forEach(row=>Object.values(row).forEach(id=>{const r=R.find(x=>x.id===id);if(!r)return;r.ing.forEach(i=>{
+  W.plan.forEach((row,dd)=>{const F_=dayFac(dd);Object.values(row).forEach(id=>{const r=R.find(x=>x.id===id);if(!r)return;r.ing.forEach(i=>{
     if(i[0]==null){vor.add("Gewürze & Kräuter");return}
     const key=canon(i[2]);if(!key)return;
     if(small(i)){vor.add(i[2]);return}
-    let kind=i[1]==="g"||i[1]==="ml"?"m":"p",q=i[0];const pr=PR[key]||{};
+    let kind=i[1]==="g"||i[1]==="ml"?"m":"p",q=i[0]*F_;const pr=PR[key]||{};
     if(kind==="p"&&!pr.p&&pr.m){q=toG(key,q,i[1]);kind="m"}
     if(kind==="m"&&!pr.m&&pr.p){q=q/(PW[key]||100);kind="p"}
-    const t=tot[key+"|"+kind]||(tot[key+"|"+kind]={key,kind,q:0});t.q+=q})}));
+    const t=tot[key+"|"+kind]||(tot[key+"|"+kind]={key,kind,q:0});t.q+=q})})});
   const have=fridgeHave();let sum=0,used=0,open=0,nOpen=0;const groups={},lines=[],done=[],gs={};
   Object.entries(tot).forEach(([id2,t])=>{
     const pr=(PR[t.key]||{})[t.kind]||[t.kind==="m"?500:1,0,KN(t.key),t.kind==="m"?"g":"Stück"];
@@ -1040,6 +1063,8 @@ $("#wDays").addEventListener("change",e=>{W.days=+e.target.value;regen()});
 $("#wSl").addEventListener("click",e=>{const b=e.target.closest("[data-sl]");if(!b)return;W.slots[b.dataset.sl]=W.slots[b.dataset.sl]?0:1;regen()});
 $("#wPrep").addEventListener("change",e=>{W.prep=e.target.checked?1:0;regen()});
 $("#wMix").addEventListener("click",()=>{W.seed++;regen()});
+const wGoal=()=>{const gp=parseFloat($("#wGp").value),gk=parseFloat($("#wGk").value);if(gp>0)P.gp=Math.min(220,Math.max(60,Math.round(gp)));if(gk>0)P.gk=Math.min(4000,Math.max(1600,Math.round(gk)));save();_plan();regen()};
+$("#wGp").addEventListener("change",wGoal);$("#wScale").addEventListener("change",e=>{W.scale=e.target.checked?1:0;wsave();drawW()});$("#wGk").addEventListener("change",wGoal);
 function addCustom(d){const f=document.querySelector(`.cuf[data-cf="${d}"]`);if(!f)return;const n=f.querySelector(".cn").value.trim(),k=Math.round(parseFloat(f.querySelector(".ck").value)||0),pr=Math.round((parseFloat(f.querySelector(".cp").value.replace(",","."))||0)*10)/10;
   if(!n&&!k&&!pr){f.querySelector(".cn").focus();return}
   W.custom=W.custom||{};(W.custom[d]=W.custom[d]||[]).push({n:n||"Eigener Eintrag",k,p:pr});UI.days.add(+d);wsave();drawW();const nf=document.querySelector(`.cuf[data-cf="${d}"] .cn`);if(nf)nf.focus()}
