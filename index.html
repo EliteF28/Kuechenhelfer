@@ -629,6 +629,16 @@ nav b{margin-right:auto;padding-right:12px}
 .wsum strong{font-size:18px}
 @media(max-width:760px){.hero>.wrap{grid-template-columns:minmax(0,1fr)}.bowl{max-width:170px}}
 @media(max-width:600px){.hero>.wrap>div:last-child{display:none}.hero p{font-size:15px}.ctas .cta{padding:9px 14px;font-size:14px}}
+/* Bereiche näher zusammen, kleinere Überschriften */
+#kuehlschrank,#rezepte,#woche,#planer{padding-top:6px;padding-bottom:6px}
+#kuehlschrank>.wrap,#rezepte>.wrap,#woche>.wrap,#planer>.wrap{padding:clamp(14px,2vw,22px) clamp(18px,3vw,32px);border-radius:26px}
+#rezepte h2,#planer h2,#tipps h2,#kuehlschrank h2,#woche h2{font-size:clamp(22px,2.4vw,28px)}
+.sec:not([open])>summary{min-height:40px}
+.sec[open]>summary{margin-bottom:4px}
+.sec.cz>summary::after{width:10px;height:10px;border-width:0 2.5px 2.5px 0}
+.lead{font-size:15px;margin-bottom:14px}
+#tipps{padding-top:20px}
+.tips{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 </style>
 <script>
 {
