@@ -288,6 +288,19 @@ dialog::backdrop{background:rgb(20 10 6/.6)}
 .shdone[open] summary span{display:none}
 .shreset{margin-top:12px;height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font-weight:700}
 .shfin{font-size:16px;color:var(--grn)}
+.cus{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.cul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.cul li{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;gap:10px;align-items:center;background:var(--butter);border-radius:14px;padding:6px 6px 6px 14px;font-size:14px;font-weight:700}
+.cul em{font-style:normal;font-weight:500;color:var(--mut);white-space:nowrap;font-size:13px}
+.cuf{display:grid;grid-template-columns:minmax(0,1fr) 7em 7em auto;gap:6px;align-items:center}
+.cuf input{height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+.cuf input:focus{border-color:var(--red);outline:0}
+.cuf label{position:relative;display:block}
+.cuf label span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--mut);pointer-events:none}
+.cuf label input{padding-right:34px}
+.cadd{height:42px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;padding:0 16px}
+@media(max-width:560px){.cuf{grid-template-columns:1fr 1fr}.cuf .cn{grid-column:1/-1}.cadd{grid-column:1/-1}}
+
 .sec>summary{gap:12px}
 .sec>summary h2{margin:0!important}
 .sec.cz>summary::after{width:13px;height:13px;border-width:0 3px 3px 0;margin-right:8px}
@@ -916,7 +929,7 @@ const GK=k=>(ALL.find(x=>x.k===k)||{g:"Sonstiges"}).g;
 const small=i=>i[1]==="EL"||i[1]==="TL"||canon(i[2])==="öl";
 const needK=r=>[...new Set(r.ing.filter(i=>i[0]!=null&&!small(i)).map(i=>canon(i[2])).filter(Boolean))];
 const DEFL=["Eier","Hähnchenbrust","Rinderhack","Lachs","Skyr","Magerquark","Feta","Geriebener Käse","Milch","Haferflocken","Reis","Nudeln","Kartoffeln","Paprika","Tomaten","Gehackte Tomaten","Zwiebeln","Banane","Beeren","Erdnussmus","Brokkoli","Mais","Kidneybohnen"];
-let W={liked:DEFL.slice(),extra:2,days:7,slots:{f:1,m:1,a:1,s:0},prep:1,seed:1,fr:1,chk:{},plan:null};
+let W={liked:DEFL.slice(),extra:2,days:7,slots:{f:1,m:1,a:1,s:0},prep:1,seed:1,fr:1,chk:{},plan:null,custom:{}};
 try{const s=JSON.parse(localStorage.getItem("kraftkueche-woche"));if(s&&Array.isArray(s.liked))W=Object.assign(W,s)}catch(e){}
 const wsave=()=>{try{localStorage.setItem("kraftkueche-woche",JSON.stringify(W))}catch(e){}syncPush("woche")};
 const likedK=()=>new Set(W.liked.map(canon));
@@ -949,8 +962,9 @@ function drawW(){
       nm.push(r.n);const pre=W.prep&&s==="m"&&d>0&&W.plan[d-1].a===id;meals++;if(!pre)cooks++;p+=r.p;k+=r.kcal;
       const ex=extrasOf(r,lk);
       return `<div class="wm">${art(id)}<div><small>${lab}${pre?" · vom Vortag":""}</small><button class="wn" data-o="${id}">${esc(r.n)}</button><em>${r.p} g Protein · ${r.kcal} kcal</em>${ex.length?`<em class="ex">+ ${ex.map(x=>esc(KN(x))).join(", ")}</em>`:""}</div><button class="wsw" data-sw="${d}|${s}" aria-label="Anderes Gericht wählen">↻</button></div>`}).join("");
+    const cu=(W.custom&&W.custom[d])||[];cu.forEach(c=>{p+=c.p;k+=c.k;nm.push(c.n)});
     dayT.push([p,k]);
-    return `<details class="wday cz" data-ud="${d}"${UI.days.has(d)?" open":""}><summary><b>${DN[d]}</b><span class="${p>=P.gp?"ok":""}">${p} g Protein</span><span class="kc">${k} kcal</span><span class="wsm">${nm.map(esc).join(" · ")}</span></summary><div class="wms">${cells}</div></details>`}).join("");
+    return `<details class="wday cz" data-ud="${d}"${UI.days.has(d)?" open":""}><summary><b>${DN[d]}</b><span class="${p>=P.gp?"ok":""}">${p} g Protein</span><span class="kc">${k} kcal</span><span class="wsm">${nm.map(esc).join(" · ")}</span></summary><div class="wms">${cells}</div><div class="cus">${cu.length?`<ul class="cul">${cu.map((c,i)=>`<li><span>${esc(c.n)}</span><em>${c.p} g Protein · ${c.k} kcal</em><button class="wsw" data-rmc="${d}|${i}" aria-label="${esc(c.n)} entfernen">×</button></li>`).join("")}</ul>`:""}<div class="cuf" data-cf="${d}"><input type="text" class="cn" placeholder="Eigener Eintrag, z. B. Döner" aria-label="Was hast du gegessen"><label><input type="number" class="ck" min="0" max="5000" inputmode="numeric" placeholder="0" aria-label="Kalorien"><span>kcal</span></label><label><input type="number" class="cp" min="0" max="500" inputmode="decimal" placeholder="0" aria-label="Protein in Gramm"><span>g</span></label><button class="cadd" data-addc="${d}">Hinzufügen</button></div></div></details>`}).join("");
   /* Einkaufsliste */
   const tot={},vor=new Set();
   W.plan.forEach(row=>Object.values(row).forEach(id=>{const r=R.find(x=>x.id===id);if(!r)return;r.ing.forEach(i=>{
@@ -992,6 +1006,11 @@ $("#wDays").addEventListener("change",e=>{W.days=+e.target.value;regen()});
 $("#wSl").addEventListener("click",e=>{const b=e.target.closest("[data-sl]");if(!b)return;W.slots[b.dataset.sl]=W.slots[b.dataset.sl]?0:1;regen()});
 $("#wPrep").addEventListener("change",e=>{W.prep=e.target.checked?1:0;regen()});
 $("#wMix").addEventListener("click",()=>{W.seed++;regen()});
+function addCustom(d){const f=document.querySelector(`.cuf[data-cf="${d}"]`);if(!f)return;const n=f.querySelector(".cn").value.trim(),k=Math.round(parseFloat(f.querySelector(".ck").value)||0),pr=Math.round((parseFloat(f.querySelector(".cp").value.replace(",","."))||0)*10)/10;
+  if(!n&&!k&&!pr){f.querySelector(".cn").focus();return}
+  W.custom=W.custom||{};(W.custom[d]=W.custom[d]||[]).push({n:n||"Eigener Eintrag",k,p:pr});UI.days.add(+d);wsave();drawW();const nf=document.querySelector(`.cuf[data-cf="${d}"] .cn`);if(nf)nf.focus()}
+$("#wplan").addEventListener("click",e=>{const a=e.target.closest("[data-addc]");if(a){addCustom(a.dataset.addc);return}const r=e.target.closest("[data-rmc]");if(r){const[d,i]=r.dataset.rmc.split("|");W.custom[d].splice(+i,1);wsave();drawW()}});
+$("#wplan").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest(".cuf")){e.preventDefault();addCustom(e.target.closest(".cuf").dataset.cf)}});
 $("#wTg").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const o=b.dataset.t==="1";UI.days=new Set(o?W.plan.map((_,i)=>i):[]);document.querySelectorAll("#wplan .wday").forEach(d=>d.open=o)});
 $("#wFrSub").addEventListener("change",e=>{W.fr=e.target.checked?1:0;wsave();drawW()});
 $("#wplan").addEventListener("click",e=>{
