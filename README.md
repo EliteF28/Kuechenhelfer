@@ -4,7 +4,7 @@ Eiweißreiche Rezepte, die richtig satt machen. Eine Webseite ohne Server, ohne 
 
 ## Funktionen
 
-- **60 Rezepte** für Frühstück, Hauptgericht und Snack (35 vegetarisch, davon 16 vegan), jedes mit mindestens 30 g Eiweiß, mit Nährwerten, Zutaten, Schritten und eigener Zeichnung
+- **75 Rezepte** für Frühstück, Hauptgericht und Snack (44 vegetarisch, davon 21 vegan), inklusive schneller Gerichte und Meal-Prep, jedes mit mindestens 30 g Eiweiß, mit Nährwerten, Zutaten, Schritten und eigener Zeichnung
 - **Kühlschrank-Check:** eintragen, was da ist, und passende Rezepte mit möglicher Portionenzahl bekommen
 - **Wochenplan:** Lieblingszutaten wählen, erlaubte Extras festlegen, mit Meal-Prep-Option
 - **Einkaufsliste** mit geschätzten Preisen, Kühlschrank-Abzug und Abhaken
