@@ -696,6 +696,27 @@ nav .diet button[aria-checked=true]{background:var(--ink);color:#fff}
 .fpall{margin-top:4px;height:42px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
 @media(max-width:1060px){.favnav .t{display:none}.favnav{padding:0 9px}}
 @media(max-width:600px){.favnav{margin-left:4px;height:32px;padding:0 6px}.favnav svg{width:18px;height:18px}.fvn{left:16px;top:-2px}nav a[href="#kuehlschrank"]{display:none}.favpanel{top:66px}}
+/* Kühlschrank-Check auf dem Handy */
+@media(max-width:600px){
+#kuehlschrank>.wrap{padding:14px 12px!important}
+.fr{padding:14px 12px!important;border-radius:20px}
+.frow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px!important;gap:6px!important;padding:8px!important}
+.frow .fn{grid-column:1/-1;padding:0 4px;font-size:15px;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:auto}
+.frow input,.frow select{height:42px;font-size:16px}
+.frow button{height:42px}
+.frbtn{flex-wrap:nowrap}
+.frbtn button{flex:1;height:40px;padding:0 10px;font-size:14px}
+.chk{font-size:14px}
+.res h3.t{font-size:18px}
+.hit{grid-template-columns:52px minmax(0,1fr)!important;gap:10px!important;padding:12px!important}
+.hit>svg{display:block!important;width:52px!important;height:52px!important}
+.hit h4 .di svg{width:14px!important;height:14px!important}
+.hit h4{font-size:16px}
+.nut{font-size:13.5px;gap:2px 10px;margin:4px 0}
+.nut .mut{display:none}
+.hit p{font-size:13.5px}
+.hit button{height:40px;font-size:14px}
+}
 </style>
 <script>
 {
